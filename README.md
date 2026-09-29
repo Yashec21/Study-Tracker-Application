@@ -330,15 +330,6 @@ If the main class is `StudyTrackerApp`:
 java StudyTrackerApp
 ```
 
-If you have not yet renamed the current main class and it is still `program868`:
-
-```bash
-javac program868.java
-java program868
-```
-
----
-
 ## 🖥️ Example Console Flow
 
 ```text
