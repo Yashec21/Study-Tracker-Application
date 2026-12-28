@@ -8,7 +8,606 @@ The **Marvellous Study Tracker** allows students to maintain study records conta
 
 - Date
 - Subject
-- Study duration
+- Study <div align="center">
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:0F172A,50:1D4ED8,100:06B6D4&text=Study%20Tracker&fontSize=55&fontColor=FFFFFF&fontAlignY=36&desc=Track%20Your%20Time%20.%20Understand%20Your%20Progress&descSize=18&descAlignY=60&animation=fadeIn" alt="Study Tracker"/>
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=2500&pause=900&color=38BDF8&center=true&vCenter=true&width=800&lines=Record+Daily+Study+Activities;Track+Subject-Wise+Study+Hours;Generate+Study+Summaries;Export+Records+to+CSV" alt="Application Features"/>
+
+<br/>
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![OOP](https://img.shields.io/badge/Architecture-OOP-2563EB?style=for-the-badge)
+![Collections](https://img.shields.io/badge/Java-Collections-7C3AED?style=for-the-badge)
+![CSV](https://img.shields.io/badge/Data_Export-CSV-16A34A?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
+
+<br/>
+
+| Core Classes | Menu Operations | Summary Types | Export Format |
+| :---: | :---: | :---: | :---: |
+| **3** | **6** | **2** | **CSV** |
+
+---
+
+[![Features](https://img.shields.io/badge/01-FEATURES-0F172A?style=for-the-badge)](#features)
+[![Architecture](https://img.shields.io/badge/02-ARCHITECTURE-0F172A?style=for-the-badge)](#system-architecture)
+[![Demo](https://img.shields.io/badge/03-DEMO-0F172A?style=for-the-badge)](#application-demo)
+[![Installation](https://img.shields.io/badge/04-INSTALLATION-0F172A?style=for-the-badge)](#getting-started)
+
+</div>
+
+---
+
+## 📖 Project Overview
+
+**Marvellous Study Tracker** is a console-based Java application
+that helps students record, organize and analyze their daily
+study activities.
+
+The application transforms individual study sessions into
+meaningful date-wise and subject-wise summaries, with support
+for exporting records into CSV format.
+
+The project demonstrates practical implementation of:
+
+- Core Java and Object-Oriented Programming
+- Java Collections Framework
+- File Handling and Exception Handling
+- Java Date & Time API
+- Data Aggregation and Reporting
+- Modular Application Architecture
+
+---
+
+## Features
+
+> Click on any feature to explore its functionality.
+
+<details>
+<summary><b>📝 Study Log Management</b></summary>
+
+<br/>
+
+Record study sessions containing:
+
+| Field | Data Type |
+| :--- | :--- |
+| Date | LocalDate |
+| Subject | String |
+| Duration | double |
+| Description | String |
+
+- Automatically captures the current date.
+- Accepts subject, study duration and description.
+- Creates a StudyLog object.
+- Stores records dynamically in an ArrayList.
+
+</details>
+
+<details>
+<summary><b>📋 Display Study Records</b></summary>
+
+<br/>
+
+- Displays all study sessions stored during execution.
+- Retrieves records from the ArrayList.
+- Uses the overridden `toString()` method for readable output.
+
+</details>
+
+<details>
+<summary><b>📅 Date-Wise Reports</b></summary>
+
+<br/>
+
+Calculates total study duration for each date using:
+
+```java
+TreeMap<LocalDate, Double>
+```
+
+| Date | Total Study Hours |
+| :--- | ---: |
+| 2026-09-28 | 4.0 |
+| 2026-09-29 | 3.5 |
+
+Study sessions with the same date are accumulated.
+
+</details>
+
+<details>
+<summary><b>📊 Subject-Wise Reports</b></summary>
+
+<br/>
+
+Calculates total study duration for each subject using:
+
+```java
+TreeMap<String, Double>
+```
+
+| Subject | Total Study Hours |
+| :--- | ---: |
+| Java | 4.5 |
+| SQL | 1.5 |
+| C++ | 1.5 |
+
+Study sessions belonging to the same subject are accumulated.
+
+</details>
+
+<details>
+<summary><b>📥 CSV File Export</b></summary>
+
+<br/>
+
+- Exports study records into CSV format.
+- Uses FileWriter for file operations.
+- Handles IOException.
+- Uses try-with-resources for automatic resource management.
+- Supports offline review using spreadsheet applications.
+
+</details>
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[StudyTrackerApp]
+    B --> C[StudyTracker]
+
+    C --> D[ArrayList of StudyLog Objects]
+    C --> E[Date-Wise Summary]
+    C --> F[Subject-Wise Summary]
+    C --> G[CSV Export]
+
+    D --> H[StudyLog]
+    E --> I[TreeMap of LocalDate and Double]
+    F --> J[TreeMap of String and Double]
+    G --> K[FileWriter]
+    K --> L[CSV File]
+
+    style A fill:#0f172a,color:#fff
+    style B fill:#2563eb,color:#fff
+    style C fill:#7c3aed,color:#fff
+    style D fill:#0891b2,color:#fff
+    style L fill:#16a34a,color:#fff
+```
+
+### Class Architecture
+
+```mermaid
+classDiagram
+    class StudyLog {
+        -LocalDate date
+        -String subject
+        -double duration
+        -String description
+        +getDate() LocalDate
+        +getSubject() String
+        +getDuration() double
+        +getDescription() String
+        +toString() String
+    }
+
+    class StudyTracker {
+        Manage study logs
+        Display records
+        Generate summaries
+        Export CSV
+    }
+
+    class StudyTrackerApp {
+        +main(String[] args) void
+        Display menu
+        Read user choice
+    }
+
+    StudyTrackerApp --> StudyTracker : controls
+    StudyTracker "1" o-- "*" StudyLog : manages
+```
+
+<details>
+<summary><b>Explore Class Responsibilities</b></summary>
+
+<br/>
+
+| Class | Responsibility |
+| :--- | :--- |
+| StudyLog | Represents individual study session data |
+| StudyTracker | Manages records, reports and CSV export |
+| StudyTrackerApp | Handles the console interface and user interaction |
+
+</details>
+
+---
+
+## Application Demo
+
+### 🖥️ Console Interface
+
+```text
+╔══════════════════════════════════════════════╗
+║         MARVELLOUS STUDY TRACKER             ║
+╠══════════════════════════════════════════════╣
+║                                              ║
+║  1. Insert New Study Log                     ║
+║  2. View All Study Logs                      ║
+║  3. Export Study Logs to CSV                 ║
+║  4. Summary by Date                          ║
+║  5. Summary by Subject                       ║
+║  6. Exit Application                         ║
+║                                              ║
+╚══════════════════════════════════════════════╝
+
+Enter your choice:
+```
+
+<details>
+<summary><b>▶ Demo 1 — Insert Study Log</b></summary>
+
+<br/>
+
+```text
+Enter Subject     : Java Programming
+Enter Duration    : 2.5
+Enter Description : Practiced Java Collections
+
+Study log inserted successfully.
+```
+
+</details>
+
+<details>
+<summary><b>▶ Demo 2 — View All Study Logs</b></summary>
+
+<br/>
+
+```text
+Date        Subject   Duration    Description
+---------------------------------------------------
+2026-09-28  Java      2.5 Hours   Collections
+2026-09-28  SQL       1.5 Hours   SQL Joins
+2026-09-29  C++       1.5 Hours   Templates
+2026-09-29  Java      2.0 Hours   OOP Concepts
+---------------------------------------------------
+```
+
+</details>
+
+<details>
+<summary><b>▶ Demo 3 — Export CSV</b></summary>
+
+<br/>
+
+```csv
+Date,Subject,Duration of study,Description of study
+2026-09-28,Java,2.5,Collections
+2026-09-28,SQL,1.5,SQL Joins
+2026-09-29,C++,1.5,Templates
+2026-09-29,Java,2.0,OOP Concepts
+```
+
+</details>
+
+---
+
+## 📊 Sample Study Analytics
+
+<div align="center">
+
+| Total Sessions | Total Study Hours | Subjects | Study Days |
+| :---: | :---: | :---: | :---: |
+| **4** | **7.5 hrs** | **3** | **2** |
+
+</div>
+
+### Subject Distribution
+
+```mermaid
+pie showData
+    title Sample Study Hours by Subject
+    "Java - 4.5 Hours" : 4.5
+    "SQL - 1.5 Hours" : 1.5
+    "C++ - 1.5 Hours" : 1.5
+```
+
+### Date-Wise Progress
+
+| Date | Study Hours | Visual Progress |
+| :--- | ---: | :--- |
+| 28 Sep 2026 | 4.0 hrs | ████████ |
+| 29 Sep 2026 | 3.5 hrs | ███████ |
+
+> These visualizations demonstrate sample study data.
+> The current console application generates text summaries,
+> not graphical charts.
+
+---
+
+## 🔄 Application Workflow
+
+```mermaid
+flowchart TD
+    A([Start Application]) --> B[Create StudyTracker Object]
+    B --> C[Display Menu]
+    C --> D{Select Operation}
+
+    D -->|1| E[Insert Study Log]
+    D -->|2| F[Display All Logs]
+    D -->|3| G[Export CSV]
+    D -->|4| H[Summary by Date]
+    D -->|5| I[Summary by Subject]
+    D -->|6| J([Exit Application])
+
+    E --> C
+    F --> C
+    G --> C
+    H --> C
+    I --> C
+
+    style A fill:#16a34a,color:#fff
+    style D fill:#d97706,color:#fff
+    style J fill:#dc2626,color:#fff
+```
+
+---
+
+## 🧠 Data Structures & Technical Implementation
+
+<details>
+<summary><b>📦 ArrayList — Dynamic Record Storage</b></summary>
+
+<br/>
+
+```java
+ArrayList<StudyLog> logs;
+```
+
+**Why ArrayList?**
+
+- Supports dynamic record insertion.
+- Stores complete StudyLog objects.
+- Provides convenient iteration and traversal.
+- Does not require a fixed number of records.
+
+</details>
+
+<details>
+<summary><b>🌳 TreeMap — Sorted Data Aggregation</b></summary>
+
+<br/>
+
+```java
+TreeMap<LocalDate, Double>
+TreeMap<String, Double>
+```
+
+TreeMap is used to generate sorted summaries.
+
+```mermaid
+flowchart LR
+    A[Study Logs] --> B[Extract Key]
+    B --> C[Accumulate Duration]
+    C --> D[TreeMap]
+    D --> E[Sorted Summary]
+
+    style A fill:#2563eb,color:#fff
+    style D fill:#7c3aed,color:#fff
+    style E fill:#16a34a,color:#fff
+```
+
+**Why TreeMap instead of HashMap?**
+
+TreeMap maintains keys in sorted order, allowing reports
+to be presented in chronological or alphabetical order.
+
+</details>
+
+<details>
+<summary><b>⚡ Algorithm Complexity</b></summary>
+
+<br/>
+
+| Operation | Time Complexity |
+| :--- | :--- |
+| Append Study Log | O(1) amortized |
+| Display All Logs | O(n) |
+| Export All Logs | O(n)* |
+| Date-Wise Summary | O(n log n) |
+| Subject-Wise Summary | O(n log n) |
+
+`n` represents the number of stored study sessions.
+
+*CSV export assumes bounded record lengths. Actual writing
+time depends on the total amount of text exported.
+
+</details>
+
+<details>
+<summary><b>🧩 Object-Oriented Programming</b></summary>
+
+<br/>
+
+| OOP Concept | Application |
+| :--- | :--- |
+| Encapsulation | Private StudyLog attributes and getters |
+| Classes & Objects | StudyLog, StudyTracker, StudyTrackerApp |
+| Constructor | Initializes study session data |
+| Method Overriding | Custom toString() implementation |
+
+</details>
+
+<details>
+<summary><b>🛡️ Exception & Resource Handling</b></summary>
+
+<br/>
+
+- IOException handles file-related errors.
+- Try-with-resources automatically closes FileWriter.
+- File export is separated from record management.
+
+</details>
+
+---
+
+## 🛠️ Technology Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=java,vscode,idea,git,github&theme=dark" alt="Java Development Tools"/>
+
+</div>
+
+| Technology | Purpose |
+| :--- | :--- |
+| Java | Application development |
+| ArrayList | Dynamic data storage |
+| TreeMap | Sorted report generation |
+| LocalDate | Date management |
+| Scanner | Console input |
+| FileWriter | CSV export |
+| Exception Handling | File error management |
+
+---
+
+## 💾 Data Storage
+
+```mermaid
+flowchart LR
+    A[User Input] --> B[StudyLog Object]
+    B --> C[ArrayList]
+    C --> D[CSV Export]
+    D --> E[(CSV File)]
+
+    style C fill:#7c3aed,color:#fff
+    style E fill:#16a34a,color:#fff
+```
+
+> Study records are maintained in memory while the application
+> is running. CSV export provides offline reference, but the
+> current implementation does not use a database or automatically
+> reload study records from CSV.
+
+---
+
+## Getting Started
+
+<details open>
+<summary><b>⚙️ Installation and Execution Guide</b></summary>
+
+<br/>
+
+### Prerequisites
+
+- Java Development Kit (JDK)
+- Terminal or Java-compatible IDE
+
+### Check Java Installation
+
+```bash
+java -version
+javac -version
+```
+
+### Compile the Application
+
+Navigate to the directory containing the Java source files.
+
+```bash
+javac *.java
+```
+
+### Execute
+
+```bash
+java StudyTrackerApp
+```
+
+These commands assume the source files are located together
+and do not declare a Java package.
+
+</details>
+
+---
+
+## 🚀 Development Roadmap
+
+| Feature | Implementation Status |
+| :--- | :---: |
+| Study Log Insertion | 🟢 Completed |
+| Record Display | 🟢 Completed |
+| Date-Wise Summary | 🟢 Completed |
+| Subject-Wise Summary | 🟢 Completed |
+| CSV Export | 🟢 Completed |
+| Edit and Delete Logs | 🟡 Planned |
+| Java Swing / JavaFX GUI | 🟡 Planned |
+| Database Integration | 🟡 Planned |
+| Graphical Analytics | 🟡 Planned |
+| User Authentication | 🟡 Planned |
+
+<details>
+<summary><b>Explore Future System Architecture</b></summary>
+
+<br/>
+
+```mermaid
+flowchart LR
+    A[Core Java Console] --> B[GUI Application]
+    B --> C[Database Integration]
+    C --> D[Reports and Analytics]
+    D --> E[Study Management System]
+
+    style A fill:#16a34a,color:#fff
+    style B fill:#2563eb,color:#fff
+    style C fill:#2563eb,color:#fff
+    style D fill:#7c3aed,color:#fff
+    style E fill:#0891b2,color:#fff
+```
+
+These enhancements are planned for future versions.
+
+</details>
+
+---
+
+## 🎯 Learning Outcomes
+
+- Applying Java OOP to practical applications.
+- Using ArrayList and TreeMap effectively.
+- Working with data aggregation and reporting.
+- Implementing file handling and CSV export.
+- Using Java Date & Time API.
+- Understanding modular software architecture.
+
+---
+
+## 👨‍💻 Author
+
+<div align="center">
+
+### Yash Patil
+
+**Computer Science & Engineering (Data Science)**
+
+Java • Backend Development • Data Structures • Software Engineering
+
+[![GitHub](https://img.shields.io/badge/GitHub-View_Profile-181717?style=for-the-badge&logo=github)](https://github.com/Yashec21)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yashpatilec/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Explore-0891B2?style=for-the-badge)](https://yashec21.github.io)
+
+---
+
+**Track Your Learning. Understand Your Progress. Improve Every Day.**
+
+⭐ If you find this project useful, consider giving it a star.
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=130&section=footer&color=0:06B6D4,50:1D4ED8,100:0F172A"/>
+
+</div>
 - Description
 
 The application provides a menu-driven console interface through which users can:
